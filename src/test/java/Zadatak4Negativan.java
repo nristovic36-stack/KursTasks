@@ -22,7 +22,7 @@ public class Zadatak4Negativan {
         practisePageLink.click();
         Thread.sleep(2000);
 
-        // Unos ispravnog korisničkog imena i pogrešne lozinke
+        // Unos ispravnog korisnickog imena i pogresne lozinke
         WebElement usernameField = driver.findElement(By.id("username"));
         usernameField.clear();
         usernameField.sendKeys("student");
@@ -37,10 +37,10 @@ public class Zadatak4Negativan {
 
         // Provera da je korisnik ostao na istoj stranici
         String actualUrl = driver.getCurrentUrl();
-        String expectedUrl = "https://practicetestautomation.compractice-test-login/";
+        String expectedUrl = "https://practicetestautomation.com";
         Assert.assertEquals(actualUrl, expectedUrl);
 
-        // Provera da se pojavila poruka o grešci za lozinku
+        // Provera da se pojavila poruka o gresci za lozinku
         WebElement errorMessage = driver.findElement(By.id("error"));
         Assert.assertTrue(errorMessage.isDisplayed());
 
