@@ -11,17 +11,19 @@ import java.util.List;
 
 public class Zadatak10 {
     WebDriver driver;
+
     @BeforeClass
     public void setUp() {
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        driver.navigate().to("https://demoqa.com");
     }
 
     @BeforeMethod
     public void pageSetUp() {
+        driver.navigate().to("https://demoqa.com");
+
         List<WebElement> cards = driver.findElements(By.className("card-body"));
         for (int i = 0; i < cards.size(); i++) {
             if (cards.get(i).getText().equals("Elements")) {
@@ -29,6 +31,7 @@ public class Zadatak10 {
                 break;
             }
         }
+
         List<WebElement> sidebarButtons = driver.findElements(By.className("text"));
         for (int i = 0; i < sidebarButtons.size(); i++) {
             if (sidebarButtons.get(i).getText().equals("Web Tables")) {
@@ -36,6 +39,7 @@ public class Zadatak10 {
                 break;
             }
         }
+
         WebElement table = driver.findElement(By.tagName("tbody"));
         List<WebElement> tableRows = table.findElements(By.tagName("tr"));
         Assert.assertEquals(tableRows.size(), 3);
@@ -62,17 +66,17 @@ public class Zadatak10 {
         String department = "Manager";
 
         firstNameField.clear();
-        firstNameField.sendKeys("Michael");
+        firstNameField.sendKeys(firstName);
         lastNameField.clear();
-        lastNameField.sendKeys("Scott");
+        lastNameField.sendKeys(lastName);
         emailAddress.clear();
-        emailAddress.sendKeys("m.scott@email.com");
+        emailAddress.sendKeys(email);
         ageField.clear();
-        ageField.sendKeys("46");
+        ageField.sendKeys(age);
         salaryField.clear();
-        salaryField.sendKeys("120000");
+        salaryField.sendKeys(salary);
         departmentField.clear();
-        departmentField.sendKeys("Manager");
+        departmentField.sendKeys(department);
         submitButton.click();
 
         WebElement table = driver.findElement(By.tagName("tbody"));
@@ -96,5 +100,4 @@ public class Zadatak10 {
     public void tearDown() {
         driver.quit();
     }
-
 }
