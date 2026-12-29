@@ -44,7 +44,6 @@ public class Zadatak7 {
         String validUsername = "student";
         String validPassword = "Password123";
 
-
         usernameField.clear();
         usernameField.sendKeys(validUsername);
 
@@ -110,7 +109,8 @@ public class Zadatak7 {
 
         submitButton.click();
 
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
         Assert.assertTrue(errorMessage.isDisplayed());
         Assert.assertEquals(errorMessage.getText(), "Your username is invalid!");
         Assert.assertEquals(driver.getCurrentUrl(), "https://practicetestautomation.com/practice-test-login/");
@@ -133,7 +133,8 @@ public class Zadatak7 {
 
         submitButton.click();
 
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
         Assert.assertTrue(errorMessage.isDisplayed());
         Assert.assertEquals(errorMessage.getText(), "Your password is invalid!");
         Assert.assertEquals(driver.getCurrentUrl(), "https://practicetestautomation.com/practice-test-login/");
@@ -150,7 +151,8 @@ public class Zadatak7 {
 
         submitButton.click();
 
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
         Assert.assertTrue(errorMessage.isDisplayed());
         Assert.assertEquals(errorMessage.getText(), "Your username is invalid!");
     }
@@ -170,7 +172,8 @@ public class Zadatak7 {
 
         submitButton.click();
 
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
         Assert.assertTrue(errorMessage.isDisplayed());
         Assert.assertEquals(errorMessage.getText(), "Your password is invalid!");
     }
@@ -192,32 +195,35 @@ public class Zadatak7 {
 
         submitButton.click();
 
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
         Assert.assertTrue(errorMessage.isDisplayed());
         Assert.assertEquals(errorMessage.getText(), "Your username is invalid!");
     }
 
-    @Test (priority = 8)
-    public void usernameFiledEmpty() {
+    @Test(priority = 8)
+    public void userCannotLogInWithEmptyUsername() {
         WebElement usernameField = driver.findElement(By.id("username"));
         WebElement passwordField = driver.findElement(By.id("password"));
         WebElement submitButton = driver.findElement(By.id("submit"));
 
-        usernameField.click();
-        usernameField.sendKeys("");
+        String validPassword = "Password123";
 
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
-    }
+        usernameField.clear();
 
+        passwordField.clear();
+        passwordField.sendKeys(validPassword);
 
-    @AfterMethod
-    public void afterMethod() {
+        submitButton.click();
 
+        WebElement errorMessage = driver.findElement(By.id("error"));
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
+        Assert.assertTrue(errorMessage.isDisplayed());
+        Assert.assertEquals(errorMessage.getText(), "Your username is invalid!");
     }
 
     @AfterClass
     public void afterClass() {
         driver.quit();
     }
-
 }
